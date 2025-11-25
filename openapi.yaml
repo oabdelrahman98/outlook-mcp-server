@@ -1,0 +1,33 @@
+swagger: '2.0'
+info:
+  title: Outlook MCP Server
+  description: MCP Server for Microsoft Outlook email functionality through Microsoft Graph API. Users authenticate with their own Microsoft account to access their personal mailbox.
+  version: 1.0.0
+host: YOUR-CONTAINER-APP-URL.azurecontainerapps.io
+basePath: /mcp
+schemes:
+  - https
+paths:
+  /:
+    post:
+      summary: Microsoft Outlook Mail API via Graph
+      x-ms-agentic-protocol: mcp-streamable-1.0
+      operationId: InvokeMCP
+      responses:
+        '200':
+          description: Success
+        '401':
+          description: Unauthorized - Invalid or missing authentication token
+securityDefinitions:
+  oauth2:
+    type: oauth2
+    flow: accessCode
+    authorizationUrl: https://login.microsoftonline.com/YOUR-TENANT-ID/oauth2/v2.0/authorize
+    tokenUrl: https://login.microsoftonline.com/YOUR-TENANT-ID/oauth2/v2.0/token
+    scopes:
+      Mail.ReadWrite: Read and write user mail
+      Mail.Send: Send mail as a user
+security:
+  - oauth2:
+    - Mail.ReadWrite
+    - Mail.Send
